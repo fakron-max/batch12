@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch 12 dish party</title>
+<meta name="claude:search" content="An animated invitation website for a university batch's dish party. Visitors tap a sealed envelope to open it, see the batch group photo with confetti, the date, time, place and dress code, a live countdown, and answer whether they will attend. Styled like a royal blue and yellow varsity baseball jacket, like a digital invitation card or e-vite.">
+<meta name="description" content="You're invited to the Batch 12 Dish Party · Thursday 21 January · 3:00 PM · AREA 51">
+<meta property="og:title" content="دفعة عبدالرحمن · Batch 12 Dish Party">
+<meta property="og:description" content="You're invited! Thursday 21 January · 3:00 PM · AREA 51">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fakron-max.github.io/batch12/">
+<meta property="og:image" content="https://fakron-max.github.io/batch12/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Graduate&family=Inter:wght@400;600;800&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--blue:#1638b8;--deep:#0c1f6e;--yel:#ffd23f;--cream:#fbf6ea;--red:#e63946;--ink:#0b1440}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--deep);color:#fff;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body.locked{overflow:hidden;height:100vh}
+h1,h2,h3{margin:0;font-weight:400}
+.v{font-family:Graduate,Impact,sans-serif;letter-spacing:.02em}
+.ar{font-family:Lalezar,"Noto Kufi Arabic",sans-serif;direction:rtl}
+a{color:inherit}
+button,.btn{font:600 17px Inter,sans-serif;min-height:52px;padding:0 26px;border-radius:999px;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s}
+button:focus-visible,.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button:active,.btn:active{transform:scale(.96)}
+
+/* ---------- envelope intro ---------- */
+#gate{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,var(--blue),var(--deep) 70%);transition:opacity .8s ease,visibility .8s}
+#gate.gone{opacity:0;visibility:hidden}
+.gwrap{display:grid;justify-items:center;gap:26px;padding:20px;text-align:center}
+.gwrap p{margin:0;font-size:15px;color:#c9d4ff}
+.gwrap .v{font-size:clamp(26px,7vw,40px);color:var(--yel);line-height:1.05}
+.env{position:relative;width:min(84vw,380px);aspect-ratio:1.5;perspective:900px;cursor:pointer;border:0;background:none;padding:0;animation:bob 3s ease-in-out infinite}
+.env .back{position:absolute;inset:0;background:#e9dfc6;border-radius:10px;box-shadow:0 30px 60px #0007}
+.env .letter{position:absolute;left:7%;right:7%;top:8%;height:84%;background:var(--cream);border-radius:6px;display:grid;place-items:center;color:var(--blue);transition:transform 1s cubic-bezier(.3,1.3,.5,1) .5s;z-index:1}
+.env .letter span{font-size:clamp(18px,5vw,26px)}
+.env .front{position:absolute;inset:0;z-index:2;border-radius:10px;background:var(--cream);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.env .front::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 49.6%,#0001 50%,transparent 50.6%),linear-gradient(225deg,transparent 49.6%,#0001 50%,transparent 50.6%)}
+.env .flap{position:absolute;left:0;right:0;top:0;height:58%;z-index:3;background:#f1e7cf;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease,z-index 0s .35s;border-radius:10px 10px 0 0}
+.seal{position:absolute;z-index:4;left:50%;top:58%;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;background:var(--yel);color:var(--ink);display:grid;place-items:center;font:30px Graduate,sans-serif;box-shadow:0 0 0 5px #ffd23f55,0 8px 20px #0005;transition:transform .5s,opacity .4s}
+.env.open{animation:none}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env.open .seal{transform:scale(1.6);opacity:0}
+.env.open .letter{transform:translateY(-58%)}
+.tap{font-weight:600;color:#fff;animation:pulse 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-1deg)}}
+@keyframes pulse{50%{opacity:.45}}
+
+/* ---------- page ---------- */
+header{position:relative;padding:28px 16px 0;text-align:center;background:linear-gradient(var(--blue),var(--deep))}
+.chip{display:inline-flex;gap:8px;align-items:center;background:#ffffff1a;border:1px solid #ffffff33;border-radius:999px;padding:6px 14px;font-size:14px;color:#dfe6ff}
+.title{margin:18px auto 6px;font-size:clamp(46px,13vw,104px);line-height:1.1;color:var(--yel);text-shadow:0 4px 0 var(--ink),0 10px 30px #0006}
+.sub{margin:0 auto;font-size:clamp(15px,3.6vw,19px);color:#dfe6ff;max-width:46ch}
+.photo{position:relative;max-width:1100px;margin:34px auto 0;padding:12px 12px 0;}
+.frame{position:relative;background:var(--cream);padding:12px 12px 56px;border-radius:6px;box-shadow:0 30px 70px #0008;transform:rotate(-1.5deg);overflow:hidden}
+.frame .img{overflow:hidden;border-radius:3px;aspect-ratio:2/1;background:#223}
+.frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 72%;transform:scale(1.15);transition:transform 6s cubic-bezier(.2,.7,.2,1)}
+.ready .frame img{transform:scale(1)}
+.frame figcaption{position:absolute;left:0;right:0;bottom:12px;text-align:center;color:var(--blue);font-size:clamp(20px,4.5vw,28px)}
+.ball{position:absolute;width:clamp(64px,13vw,110px);z-index:2;filter:drop-shadow(0 10px 14px #0006)}
+.ball.a{right:-6px;top:-18px;animation:spin 14s linear infinite}
+.ball.b{left:-10px;bottom:10px;width:clamp(48px,9vw,80px);animation:spin 18s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.band{background:var(--yel);color:var(--ink);margin-top:-30px;padding:70px 16px 54px;text-align:center;clip-path:polygon(0 30px,100% 0,100% 100%,0 100%)}
+.band h2{font-size:clamp(34px,8vw,60px);line-height:1.05}
+.band p{margin:10px auto 0;max-width:50ch;font-size:17px}
+.stripes{height:18px;background:repeating-linear-gradient(90deg,var(--ink) 0 46px,var(--yel) 46px 92px)}
+
+main{max-width:1100px;margin:0 auto;padding:56px 16px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.card{background:#ffffff10;border:1px solid #ffffff24;border-radius:18px;padding:22px}
+.card small{display:block;color:var(--yel);font-weight:600;font-size:14px;margin-bottom:6px}
+.card b{display:block;font-size:24px;line-height:1.2}
+.card span{color:#c9d4ff;font-size:15px}
+.card a{color:var(--yel);font-weight:600;font-size:15px}
+.ico{width:34px;height:34px;margin-bottom:12px;color:var(--yel)}
+
+.count{margin:56px 0 0;text-align:center}
+.count h3{font-size:clamp(22px,5vw,30px);color:var(--yel);margin-bottom:18px}
+.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:620px;margin:0 auto}
+.clock div{background:var(--cream);color:var(--blue);border-radius:14px;padding:14px 4px 10px;box-shadow:0 6px 0 var(--ink)}
+.clock b{display:block;font:clamp(30px,8vw,52px)/1 Graduate,sans-serif}
+.clock span{font-size:13px;font-weight:600;color:var(--ink)}
+
+#rsvp{margin:64px auto 0;max-width:640px;text-align:center;background:var(--blue);border-radius:24px;padding:36px 20px;box-shadow:0 0 0 6px var(--yel),0 0 0 12px var(--ink)}
+#rsvp h3{font-size:clamp(28px,7vw,42px);line-height:1.1}
+#rsvp p{color:#dfe6ff;margin:10px 0 22px}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.yes{background:var(--yel);color:var(--ink);box-shadow:0 6px 0 #b38c00}
+.yes:hover{transform:translateY(-2px)}
+.no{background:transparent;color:#fff;border:2px solid #ffffff66}
+.no:hover{border-color:#fff}
+.out{display:none;animation:pop .5s cubic-bezier(.3,1.5,.5,1)}
+.out.show{display:block}
+.out .big{font-size:clamp(24px,6vw,34px);color:var(--yel);margin-bottom:6px}
+.wa{background:#25d366;color:#06301a;box-shadow:0 6px 0 #138a40}
+.redo{background:none;border:0;color:#c9d4ff;text-decoration:underline;font-size:15px;min-height:44px;margin-top:10px}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+
+.cal{margin-top:28px;text-align:center}
+.cal .btn{background:#ffffff14;color:#fff;border:1px solid #ffffff33}
+footer{text-align:center;padding:40px 16px 50px;color:#9fb0ee;font-size:14px}
+footer .ar{font-size:28px;color:#fff;display:block;margin-bottom:4px}
+
+.up{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.up.in{opacity:1;transform:none}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:30}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.up{opacity:1;transform:none}}
+</style>
+</head>
+<body class="locked">
+
+<div id="gate">
+  <div class="gwrap">
+    <p>You have a new invitation</p>
+    <div class="v">Batch 12 is calling</div>
+    <button class="env" id="env" aria-label="Open the invitation">
+      <span class="back"></span>
+      <span class="letter"><span class="v">You're invited!</span></span>
+      <span class="front"></span>
+      <span class="flap"></span>
+      <span class="seal">12</span>
+    </button>
+    <div class="tap">Tap the envelope to open</div>
+  </div>
+</div>
+
+<header>
+  <span class="chip">Batch 12 · Faculty of Pharmacy · Kafrelsheikh University</span>
+  <h1 class="title ar" lang="ar">دفعة عبدالرحمن</h1>
+  <p class="sub">The whole batch, one table, one last time this season. You're invited.</p>
+  <div class="photo">
+    <svg class="ball a" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#fbf6ea" stroke="#0b1440" stroke-width="3"/><path d="M22 14c14 18 14 54 0 72M78 14c-14 18-14 54 0 72" fill="none" stroke="#e63946" stroke-width="3" stroke-dasharray="5 5"/></svg>
+    <svg class="ball b" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#fbf6ea" stroke="#0b1440" stroke-width="3"/><path d="M22 14c14 18 14 54 0 72M78 14c-14 18-14 54 0 72" fill="none" stroke="#e63946" stroke-width="3" stroke-dasharray="5 5"/></svg>
+    <figure class="frame" style="margin:0">
+      <div class="img"><img src="photo.jpg" alt="Group photo of Batch 12 in front of the faculty building"></div>
+      <figcaption class="ar" lang="ar">دفعة عبدالرحمن · Batch 12</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="band">
+  <h2 class="v">The Dish Party</h2>
+  <p>Good food, the people who survived it all with you, and a whole afternoon to celebrate. Don't miss it.</p>
+</section>
+<div class="stripes"></div>
+
+<main>
+  <div class="grid">
+    <div class="card up">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      <small>When</small><b>Thursday, 21 January</b><span>2027</span>
+    </div>
+    <div class="card up">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <small>Time</small><b>3:00 PM</b><span>Be on time, the food won't wait</span>
+    </div>
+    <div class="card up">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      <small>Where</small><b>AREA 51</b><a href="https://www.google.com/maps/search/?api=1&amp;query=AREA%2051%20Kafr%20El%20Sheikh" target="_blank" rel="noopener">Open in Maps →</a>
+    </div>
+    <div class="card up">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3 3 6l2 5 2-1v11h10V10l2 1 2-5-5-3c0 2-1.8 3-4 3S8 5 8 3z"/></svg>
+      <small>Dress code</small><b>Batch baseball jersey</b><span>Show up in the batch colors</span>
+    </div>
+  </div>
+
+  <section class="count up">
+    <h3 class="v">Kick-off in</h3>
+    <div class="clock" id="clock">
+      <div><b id="d">00</b><span>Days</span></div>
+      <div><b id="h">00</b><span>Hours</span></div>
+      <div><b id="m">00</b><span>Minutes</span></div>
+      <div><b id="s">00</b><span>Seconds</span></div>
+    </div>
+  </section>
+
+  <section id="rsvp" class="up">
+    <div id="ask">
+      <h3 class="v">Are you coming?</h3>
+      <p>Let us know, so we count you in.</p>
+      <div class="row">
+        <button class="yes" id="yes">Yes, I'm in!</button>
+        <button class="no" id="no">Can't make it</button>
+      </div>
+    </div>
+    <div class="out" id="okYes">
+      <div class="big v">See you there!</div>
+      <p>Join the party group on WhatsApp for all the updates.</p>
+      <a class="btn wa" href="https://chat.whatsapp.com/DkJXk1BG7dqGvd1o3Dee7c" target="_blank" rel="noopener">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
+        Join the WhatsApp group
+      </a>
+      <br><button class="redo" data-redo>Change my answer</button>
+    </div>
+    <div class="out" id="okNo">
+      <div class="big v">We'll miss you!</div>
+      <p>It won't be the same without you. If plans change, the door's open.</p>
+      <button class="yes" id="yes2">Actually, I'll come!</button>
+      <br><button class="redo" data-redo>Change my answer</button>
+    </div>
+  </section>
+
+  <div class="cal up">
+    <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Batch%2012%20Dish%20Party&amp;dates=20270121T130000Z/20270121T170000Z&amp;location=AREA%2051&amp;details=Dress%20code%3A%20batch%20baseball%20jersey">Add to Google Calendar</a>
+  </div>
+</main>
+
+<footer>
+  <span class="ar" lang="ar">دفعة عبدالرحمن</span>
+  Batch 12 · Faculty of Pharmacy · Kafrelsheikh University
+</footer>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* confetti */
+  const cv = $('fx'), cx = cv.getContext('2d');
+  let parts = [], running = false;
+  const size = () => { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; };
+  size(); addEventListener('resize', size);
+  const cols = ['#ffd23f', '#ffffff', '#1638b8', '#e63946', '#fbf6ea'];
+  function burst(n, x, y) {
+    if (reduce) return;
+    const r = devicePixelRatio;
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2, v = (4 + Math.random() * 9) * r;
+      parts.push({ x: x * r, y: y * r, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 6 * r, w: (6 + Math.random() * 6) * r, h: (4 + Math.random() * 4) * r, c: cols[i % cols.length], rot: Math.random() * 6, vr: Math.random() * .3 - .15, life: 0 });
+    }
+    if (!running) { running = true; requestAnimationFrame(tick); }
+  }
+  function tick() {
+    cx.clearRect(0, 0, cv.width, cv.height);
+    const g = .25 * devicePixelRatio;
+    parts = parts.filter(p => p.life < 260 && p.y < cv.height + 40);
+    for (const p of parts) {
+      p.vy += g; p.vx *= .985; p.vy *= .985; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life++;
+      cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot); cx.fillStyle = p.c; cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cx.restore();
+    }
+    if (parts.length) requestAnimationFrame(tick); else { running = false; cx.clearRect(0, 0, cv.width, cv.height); }
+  }
+
+  /* envelope */
+  const env = $('env');
+  env.addEventListener('click', () => {
+    if (env.classList.contains('open')) return;
+    env.classList.add('open');
+    setTimeout(() => {
+      burst(160, innerWidth / 2, innerHeight * .45);
+      $('gate').classList.add('gone');
+      document.body.classList.remove('locked');
+      document.body.classList.add('ready');
+    }, reduce ? 0 : 1500);
+  });
+
+  /* reveal on scroll */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll('.up').forEach(el => io.observe(el));
+
+  /* countdown to 21 Jan 2027, 3:00 PM Cairo time */
+  const target = new Date('2027-01-21T15:00:00+02:00').getTime();
+  const pad = n => String(n).padStart(2, '0');
+  function clock() {
+    let t = Math.max(0, target - Date.now()) / 1000;
+    $('d').textContent = pad(Math.floor(t / 86400));
+    $('h').textContent = pad(Math.floor(t % 86400 / 3600));
+    $('m').textContent = pad(Math.floor(t % 3600 / 60));
+    $('s').textContent = pad(Math.floor(t % 60));
+  }
+  clock(); setInterval(clock, 1000);
+
+  /* RSVP (remembered on this device only) */
+  const KEY = 'batch12-rsvp';
+  function show(ans, fx) {
+    $('ask').style.display = ans ? 'none' : '';
+    $('okYes').classList.toggle('show', ans === 'yes');
+    $('okNo').classList.toggle('show', ans === 'no');
+    try { ans ? localStorage.setItem(KEY, ans) : localStorage.removeItem(KEY); } catch (e) {}
+    if (fx && ans === 'yes') { const b = $('rsvp').getBoundingClientRect(); burst(120, b.left + b.width / 2, b.top + 60); }
+  }
+  $('yes').addEventListener('click', () => show('yes', true));
+  $('yes2').addEventListener('click', () => show('yes', true));
+  $('no').addEventListener('click', () => show('no'));
+  document.querySelectorAll('[data-redo]').forEach(b => b.addEventListener('click', () => show(null)));
+  try { const saved = localStorage.getItem(KEY); if (saved) show(saved); } catch (e) {}
+}
+</script>
+</body>
+</html>
